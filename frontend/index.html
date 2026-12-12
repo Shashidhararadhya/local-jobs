@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A5F">
+  <meta name="description" content="Local Jobs connects daily-wage workers and local employers directly in 5 languages with zero fees.">
+  <title>Local Jobs – Local work for daily-wage workers</title>
+  <link rel="icon" href="icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" id="skipLink">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="Local Jobs">
+        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 39C20 39 7 26 7 16a13 13 0 0 1 26 0C33 26 20 39 20 39Z" fill="var(--y)"/>
+          <circle cx="20" cy="14" r="4.2" fill="var(--ink)"/>
+          <path d="M12.5 26a7.5 6.5 0 0 1 15 0Z" fill="var(--ink)"/>
+        </svg>
+        <span class="word">Local <b>Jobs</b></span>
+      </a>
+
+      <nav class="top-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-pill" data-tab="home"><span id="tn-home">Home</span></button>
+        <button type="button" class="nav-pill" data-tab="find"><span id="tn-find">Find work</span></button>
+        <button type="button" class="nav-pill" data-tab="worker"><span id="tn-worker">Profile</span></button>
+        <button type="button" class="nav-pill" data-tab="hire"><span id="tn-hire">Hire</span></button>
+      </nav>
+
+      <div class="hr">
+        <button class="hbtn" id="acct" type="button"></button>
+        <select class="lang" id="lang" aria-label="Language / भाषा">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="kn">ಕನ್ನಡ</option>
+          <option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1 id="h1"></h1>
+        <p id="hp"></p>
+      </div>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <!-- HOME PANEL -->
+    <section class="panel" id="home">
+      <div class="section-head">
+        <h2 id="t-urgent" style="margin:0"></h2>
+        <button type="button" class="link-btn" id="homeSeeAll" data-go="find"></button>
+      </div>
+      <div id="urgentJobs" class="cards-grid"></div>
+    </section>
+
+    <!-- FIND WORK PANEL -->
+    <section class="panel" id="find">
+      <div class="section-head">
+        <div>
+          <h2 id="t-find" style="margin:0"></h2>
+          <p id="p-find" class="meta"></p>
+        </div>
+        <button type="button" class="btn alt sm" id="clearFilters"></button>
+      </div>
+
+      <div class="filter-box">
+        <div class="search-wrap">
+          <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="jobSearch" type="search" autocomplete="off">
+        </div>
+
+        <span class="label" id="l-skill"></span>
+        <div class="chips" id="skillChips"></div>
+
+        <div class="row three-cols">
+          <div>
+            <label class="label" for="area" id="l-area"></label>
+            <select id="area"></select>
+          </div>
+          <div>
+            <label class="label" for="minWageFilter" id="l-minwage"></label>
+            <select id="minWageFilter">
+              <option value="0" id="opt-anywage"></option>
+              <option value="500">₹500+</option>
+              <option value="700">₹700+</option>
+              <option value="900">₹900+</option>
+            </select>
+          </div>
+          <div>
+            <label class="label" for="jobSort" id="l-sort"></label>
+            <select id="jobSort">
+              <option value="best" id="opt-sbest"></option>
+              <option value="pay" id="opt-spay"></option>
+              <option value="new" id="opt-snew"></option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-bottom">
+          <div>
+            <span class="label" id="l-when"></span>
+            <div class="chips" id="whenChips"></div>
+          </div>
+          <label class="toggle-check">
+            <input type="checkbox" id="savedOnly">
+            <span id="l-savedOnly"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <span id="resultsCount" class="meta"></span>
+      </div>
+      <div id="results" class="cards-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- WORKER PROFILE PANEL -->
+    <section class="panel" id="worker">
+      <h2 id="t-reg"></h2>
+      <p id="p-reg" class="meta"></p>
+
+      <div class="note" id="wlock" hidden></div>
+
+      <div class="avail-card" id="availCard" hidden>
+        <div>
+          <strong id="l-availTitle"></strong>
+          <div class="avail-status" id="availStatusBadge"></div>
+        </div>
+        <button type="button" class="btn alt sm" id="availToggleBtn"></button>
+      </div>
+
+      <div class="card-form">
+        <div class="row two">
+          <div>
+            <label class="label" for="wn" id="l-name"></label>
+            <input id="wn" autocomplete="name" maxlength="60">
+          </div>
+          <div>
+            <label class="label" for="wp" id="l-phone"></label>
+            <input id="wp" type="tel" inputmode="tel" autocomplete="tel" placeholder="98XXXXXXXX" maxlength="14">
+          </div>
+        </div>
+
+        <span class="label" id="l-myskill"></span>
+        <div class="chips" id="regSkills"></div>
+
+        <div class="row two">
+          <div>
+            <label class="label" for="warea" id="l-area2"></label>
+            <select id="warea"></select>
+          </div>
+          <div>
+            <label class="label" for="wmin" id="l-min"></label>
+            <input id="wmin" type="number" inputmode="numeric" min="100" max="100000" step="50" value="500">
+          </div>
+        </div>
+
+        <label class="label" for="wbio" id="l-bio"></label>
+        <input id="wbio" maxlength="140">
+
+        <div class="err" id="werr" role="alert"></div>
+        <button type="button" class="btn full" id="wsave"></button>
+        <div id="wdone"></div>
+      </div>
+    </section>
+
+    <!-- HIRE / POST JOB PANEL -->
+    <section class="panel" id="hire">
+      <h2 id="t-hire"></h2>
+      <p id="p-hire" class="meta"></p>
+      <div class="note" id="jlock" hidden></div>
+
+      <div class="card-form">
+        <div class="row two">
+          <div>
+            <label class="label" for="jt" id="l-jt"></label>
+            <select id="jt"></select>
+          </div>
+          <div>
+            <label class="label" for="ja" id="l-ja"></label>
+            <select id="ja"></select>
+          </div>
+          <div>
+            <label class="label" for="jw" id="l-jw"></label>
+            <input id="jw" type="number" inputmode="numeric" min="100" max="100000" step="50" value="600">
+          </div>
+          <div>
+            <label class="label" for="jd" id="l-jd"></label>
+            <select id="jd"></select>
+          </div>
+          <div>
+            <label class="label" for="jwhen" id="l-jwhen"></label>
+            <select id="jwhen"></select>
+          </div>
+          <div>
+            <label class="label" for="jn" id="l-jn"></label>
+            <input id="jn" autocomplete="name" maxlength="60">
+          </div>
+          <div>
+            <label class="label" for="jp" id="l-jp"></label>
+            <input id="jp" type="tel" inputmode="tel" placeholder="98XXXXXXXX" maxlength="14">
+          </div>
+          <div>
+            <label class="label" for="jnote" id="l-jnote"></label>
+            <input id="jnote" maxlength="140">
+          </div>
+        </div>
+        <div class="err" id="jerr" role="alert"></div>
+        <button type="button" class="btn full" id="jsave"></button>
+        <div id="jdone"></div>
+      </div>
+
+      <div id="myJobsSection" hidden>
+        <h2 style="margin-top:28px" id="t-myjobs"></h2>
+        <div id="myJobsList" class="cards-grid"></div>
+      </div>
+
+      <div class="section-head" style="margin-top:28px">
+        <h2 id="t-ready" style="margin:0"></h2>
+      </div>
+      <div class="filter-box">
+        <div class="search-wrap">
+          <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="workerSearch" type="search" autocomplete="off">
+        </div>
+        <div class="row three-cols">
+          <div>
+            <label class="label" for="wf" id="wfl"></label>
+            <select id="wf"></select>
+          </div>
+          <div>
+            <label class="label" for="waf" id="wfa"></label>
+            <select id="waf"></select>
+          </div>
+          <div>
+            <label class="label" for="wsf" id="wfs"></label>
+            <select id="wsf">
+              <option value="match" id="opt-wmatch"></option>
+              <option value="pay" id="opt-wpay"></option>
+            </select>
+          </div>
+        </div>
+        <label class="toggle-check" style="margin-top:12px">
+          <input type="checkbox" id="availOnly">
+          <span id="l-availOnly"></span>
+        </label>
+      </div>
+      <div id="workers" class="cards-grid"></div>
+    </section>
+
+    <!-- AUTH / ACCOUNT PANEL -->
+    <section class="panel" id="auth"></section>
+  </main>
+
+  <nav class="tabs" aria-label="Mobile navigation">
+    <button type="button" data-tab="home">
+      <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></b>
+      <span id="n-home"></span>
+    </button>
+    <button type="button" data-tab="find">
+      <b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></b>
+      <span id="n-find"></span>
+    </button>
+    <button type="button" data-tab="worker">
+      <b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></b>
+      <span id="n-worker"></span>
+    </button>
+    <button type="button" data-tab="hire">
+      <b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"/><path d="M19 8v6M22 11h-6"/></svg></b>
+      <span id="n-hire"></span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script defer src="scripts/i18n.js"></script>
+  <script defer src="scripts/api.js"></script>
+  <script defer src="scripts/app.js"></script>
+</body>
+</html>

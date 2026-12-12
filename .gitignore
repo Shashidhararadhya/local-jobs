@@ -1,0 +1,13 @@
+# Runtime database & temp files (seeded automatically from backend/seed.json)
+backend/data.json
+backend/*.tmp
+
+# Dependencies & environment
+node_modules/
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log

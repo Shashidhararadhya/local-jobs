@@ -1,0 +1,13 @@
+{
+  "name": "local-jobs",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Local Jobs – multilingual daily-wage jobs & local worker marketplace",
+  "scripts": {
+    "start": "node backend/server.js",
+    "test": "node --test backend/tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

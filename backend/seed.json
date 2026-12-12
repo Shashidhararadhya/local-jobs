@@ -1,0 +1,143 @@
+{
+  "jobs": [
+    {
+      "s": "mason",
+      "a": "north",
+      "w": 900,
+      "d": 1,
+      "n": "Sharma Builders",
+      "p": "9810000001",
+      "w2": "week"
+    },
+    {
+      "s": "helper",
+      "a": "north",
+      "w": 550,
+      "d": 0,
+      "n": "Gupta Hardware",
+      "p": "9810000002",
+      "w2": "today"
+    },
+    {
+      "s": "painter",
+      "a": "old",
+      "w": 800,
+      "d": 2,
+      "n": "Meena Devi",
+      "p": "9810000003",
+      "w2": "tmrw"
+    },
+    {
+      "s": "electric",
+      "a": "station",
+      "w": 1000,
+      "d": 0,
+      "n": "City Shops Assoc.",
+      "p": "9810000004",
+      "w2": "today"
+    },
+    {
+      "s": "plumber",
+      "a": "river",
+      "w": 850,
+      "d": 1,
+      "n": "Riverside Flats",
+      "p": "9810000005",
+      "w2": "tmrw"
+    },
+    {
+      "s": "cook",
+      "a": "station",
+      "w": 700,
+      "d": 0,
+      "n": "Raju Dhaba",
+      "p": "9810000006",
+      "w2": "today"
+    },
+    {
+      "s": "driver",
+      "a": "indus",
+      "w": 900,
+      "d": 3,
+      "n": "Kumar Transport",
+      "p": "9810000007",
+      "w2": "week"
+    },
+    {
+      "s": "carpenter",
+      "a": "green",
+      "w": 950,
+      "d": 2,
+      "n": "Anita Interiors",
+      "p": "9810000008",
+      "w2": "week"
+    },
+    {
+      "s": "farm",
+      "a": "river",
+      "w": 450,
+      "d": 1,
+      "n": "Singh Farm",
+      "p": "9810000009",
+      "w2": "tmrw"
+    },
+    {
+      "s": "cleaner",
+      "a": "green",
+      "w": 500,
+      "d": 3,
+      "n": "Green Park RWA",
+      "p": "9810000010",
+      "w2": "week"
+    },
+    {
+      "s": "helper",
+      "a": "indus",
+      "w": 600,
+      "d": 2,
+      "n": "Patel Packaging",
+      "p": "9810000011",
+      "w2": "today"
+    },
+    {
+      "s": "mason",
+      "a": "old",
+      "w": 850,
+      "d": 1,
+      "n": "Old Town Repairs",
+      "p": "9810000012",
+      "w2": "tmrw"
+    }
+  ],
+  "workers": [
+    {
+      "name": "Ramesh K.",
+      "phone": "9820000001",
+      "sk": [
+        "mason",
+        "helper"
+      ],
+      "a": "north",
+      "min": 700
+    },
+    {
+      "name": "Salim A.",
+      "phone": "9820000002",
+      "sk": [
+        "electric"
+      ],
+      "a": "station",
+      "min": 900
+    },
+    {
+      "name": "Geeta B.",
+      "phone": "9820000003",
+      "sk": [
+        "cleaner",
+        "cook"
+      ],
+      "a": "green",
+      "min": 500
+    }
+  ]
+}

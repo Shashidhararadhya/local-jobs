@@ -1,0 +1,16 @@
+{
+  "name": "Local Jobs",
+  "short_name": "Local Jobs",
+  "description": "Find daily-wage work nearby or hire local skilled workers directly.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1E3A5F",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
